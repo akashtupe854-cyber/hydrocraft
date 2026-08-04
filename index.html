@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HydroCraft — Custom-Branded Bottles for Business</title>
+<meta name="description" content="HydroCraft manufactures and supplies custom-branded water bottles for businesses, schools, events, gyms, hotels and corporate clients. Bulk orders, full-service branding, fast turnaround." />
+<meta name="theme-color" content="#0B3B5C" />
+
+<!-- Fonts: Space Grotesk (display / blueprint personality), Inter (body), IBM Plex Mono (specs/data) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          ink:      '#0F172A',
+          navy:     '#0B3B5C',
+          navy2:    '#0A2E48',
+          hydro:    '#1C7ED6',
+          hydro2:   '#4DA9E8',
+          leaf:     '#1C7ED6',
+          leaf2:    '#60A5FA',
+          mist:     '#F5FAFC',
+          steel:    '#64748B',
+          line:     '#DCE7EE',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Inter"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+        boxShadow: {
+          glass: '0 8px 32px rgba(11, 59, 92, 0.10)',
+          glow: '0 0 0 1px rgba(28,126,214,0.15), 0 20px 40px -12px rgba(11,59,92,0.25)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --bg: #FFFFFF;
+    --bg-alt: #F4F8FC;
+    --surface: #FFFFFF;
+    --text: #000000;
+    --text-soft: #2E2E2E;
+    --line: #DCE7EE;
+    --blueprint: #1C7ED6;
+  }
+  html.dark{
+    --bg: #071A28;
+    --bg-alt: #0A2233;
+    --surface: #0D2A3D;
+    --text: #FFFFFF;
+    --text-soft: #A9C1D0;
+    --line: #17394E;
+    --blueprint: #4DA9E8;
+  }
+  *{ scroll-behavior: smooth; }
+  body{ background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; transition: background .35s ease, color .35s ease; }
+  .font-display{ font-family: 'Fraunces', serif; font-optical-sizing:auto; }
+  .font-mono{ font-family: 'IBM Plex Mono', monospace; }
+  .bg-surface{ background: var(--surface); }
+  .bg-alt{ background: var(--bg-alt); }
+  .text-soft{ color: var(--text-soft); }
+  .border-line{ border-color: var(--line); }
+
+  /* Glassmorphism */
+  .glass{
+    background: rgba(255,255,255,0.62);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  html.dark .glass{
+    background: rgba(13,42,61,0.55);
+    border: 1px solid rgba(77,169,232,0.14);
+  }
+
+  /* Buttons */
+  .btn-primary{
+    background: linear-gradient(135deg,#1C7ED6,#0B3B5C);
+    color:#fff; font-weight:600; border-radius: 999px;
+    transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    box-shadow: 0 10px 24px -8px rgba(11,59,92,0.55);
+  }
+  .btn-primary:hover{ transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 16px 30px -8px rgba(11,59,92,0.6); }
+  .btn-outline{
+    border: 1.5px solid var(--blueprint); color: var(--blueprint); font-weight:600; border-radius: 999px;
+    transition: all .25s ease;
+  }
+  .btn-outline:hover{ background: rgba(28,126,214,0.08); transform: translateY(-2px); }
+  .btn-leaf{
+    background: linear-gradient(135deg,#60A5FA,#1C7ED6); color:#fff; font-weight:600; border-radius: 999px;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 10px 22px -8px rgba(47,158,68,0.5);
+  }
+  .btn-leaf:hover{ transform: translateY(-2px); }
+
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* Nav link underline */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-4px; height:2px; width:0%;
+    background: linear-gradient(90deg,#1C7ED6,#1C7ED6); transition: width .3s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after{ width:100%; }
+
+  /* Card hover lift */
+  .lift{ transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  .lift:hover{ transform: translateY(-6px); box-shadow: 0 24px 45px -18px rgba(11,59,92,0.35); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background: var(--bg); }
+  ::-webkit-scrollbar-thumb{ background: linear-gradient(#1C7ED6,#1C7ED6); border-radius:8px; }
+
+  /* Page transition */
+  .page{ display:none; }
+  .page.active{ display:block; animation: fadeUp .5s ease; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);} }
+
+  /* Loader */
+  #loader{ position:fixed; inset:0; z-index:9999; background:var(--bg); display:flex; align-items:center; justify-content:center; transition: opacity .5s ease, visibility .5s ease; }
+  #loader.hide{ opacity:0; visibility:hidden; }
+
+  .drop-cap{ font-weight:700; }
+
+  /* Accordion */
+  .acc-content{ max-height:0; overflow:hidden; transition: max-height .4s ease; }
+
+  /* Marquee for trusted clients */
+  .marquee-track{ display:flex; width:max-content; animation: marquee 26s linear infinite; }
+  @keyframes marquee{ from{ transform: translateX(0);} to{ transform: translateX(-50%);} }
+
+  input, textarea, select{ background: var(--surface); border:1px solid var(--line); color: var(--text); }
+  input:focus, textarea:focus, select:focus{ outline: none; border-color:#1C7ED6; box-shadow: 0 0 0 3px rgba(28,126,214,0.18); }
+
+  :focus-visible{ outline: 2.5px solid #1C7ED6; outline-offset:2px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  /* Gallery image tiles */
+  .gallery-item{ position:relative; }
+  .gallery-item img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .gallery-item .gallery-caption{
+    position:absolute; inset:auto 0 0 0; padding:14px 16px;
+    background: linear-gradient(to top, rgba(11,59,92,0.85), transparent);
+    color:#fff; opacity:0; transition: opacity .3s ease;
+  }
+  .gallery-item:hover .gallery-caption{ opacity:1; }
+  #lightboxIcon img{ width:100%; border-radius:12px; }
+</style>
+</head>
+
+<body class="font-body">
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="flex flex-col items-center gap-4">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="24" y="6" width="16" height="8" rx="2" stroke="#1C7ED6" stroke-width="2"/>
+      <path d="M22 14 L18 22 V54 A6 6 0 0 0 24 60 H40 A6 6 0 0 0 46 54 V22 L42 14 Z" stroke="#1C7ED6" stroke-width="2" fill="none"/>
+      <rect x="18" y="30" width="28" height="14" rx="1" fill="#1C7ED6" opacity="0.85">
+        <animate attributeName="y" values="44;30;44" dur="1.6s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="0;14;0" dur="1.6s" repeatCount="indefinite"/>
+      </rect>
+    </svg>
+    <p class="font-mono text-xs tracking-[0.3em] text-soft">LOADING HYDROCRAFT</p>
+  </div>
+</div>
+
+<!-- SKIP LINK -->
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-hydro focus:text-white focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+
+<!-- NAVBAR -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <nav class="glass mx-auto mt-3 max-w-7xl rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-glass">
+    <a href="#home" data-nav="home" class="flex items-center gap-2 group">
+      <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+        <rect x="24" y="6" width="16" height="7" rx="2" fill="#0B3B5C" class="dark:fill-hydro2"/>
+        <path d="M22 13 L18 21 V54 A6 6 0 0 0 24 60 H40 A6 6 0 0 0 46 54 V21 L42 13 Z" fill="url(#navgrad)"/>
+        <defs><linearGradient id="navgrad" x1="18" y1="13" x2="46" y2="60"><stop stop-color="#1C7ED6"/><stop offset="1" stop-color="#1C7ED6"/></linearGradient></defs>
+      </svg>
+      <span class="font-display font-bold text-lg tracking-tight">HydroCraft</span>
+    </a>
+
+    <ul class="hidden lg:flex items-center gap-6 font-medium text-sm">
+      <li><a class="nav-link" data-nav="home" href="#home">Home</a></li>
+      <li><a class="nav-link" data-nav="about" href="#about">About</a></li>
+      <li><a class="nav-link" data-nav="products" href="#products">Products</a></li>
+      <li><a class="nav-link" data-nav="branding" href="#branding">Branding</a></li>
+      <li><a class="nav-link" data-nav="bulk" href="#bulk">Bulk Orders</a></li>
+      <li><a class="nav-link" data-nav="gallery" href="#gallery">Gallery</a></li>
+      <li><a class="nav-link" data-nav="blog" href="#blog">Blog</a></li>
+      <li><a class="nav-link" data-nav="faqs" href="#faqs">FAQs</a></li>
+      <li><a class="nav-link" data-nav="contact" href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button id="themeToggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full grid place-items-center border border-line hover:bg-hydro/10 transition">
+        <svg id="iconSun" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg id="iconMoon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+      </button>
+      <a href="#quote" data-nav="quote" class="hidden sm:inline-block btn-primary px-5 py-2.5 text-sm">Request a Quote</a>
+      <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-full grid place-items-center border border-line" aria-label="Open menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden lg:hidden glass mx-3 mt-2 rounded-2xl p-4 shadow-glass">
+    <ul class="flex flex-col gap-3 font-medium text-sm">
+      <li><a class="block py-1" data-nav="home" href="#home">Home</a></li>
+      <li><a class="block py-1" data-nav="about" href="#about">About</a></li>
+      <li><a class="block py-1" data-nav="products" href="#products">Products</a></li>
+      <li><a class="block py-1" data-nav="branding" href="#branding">Custom Branding</a></li>
+      <li><a class="block py-1" data-nav="bulk" href="#bulk">Bulk Orders</a></li>
+      <li><a class="block py-1" data-nav="gallery" href="#gallery">Gallery</a></li>
+      <li><a class="block py-1" data-nav="blog" href="#blog">Blog</a></li>
+      <li><a class="block py-1" data-nav="faqs" href="#faqs">FAQs</a></li>
+      <li><a class="block py-1" data-nav="contact" href="#contact">Contact</a></li>
+      <li><a class="btn-primary block text-center py-2" data-nav="quote" href="#quote">Request a Quote</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ HOME ============================================================ -->
+<section id="home" class="page active">
+
+  <!-- HERO -->
+  <div class="relative overflow-hidden pt-32 pb-24">
+    <div class="absolute inset-0 bg-gradient-to-b from-hydro/5 via-transparent to-transparent pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center relative">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-hydro bg-hydro/10 px-3 py-1.5 rounded-full border border-hydro/20">SPEC.001 — CUSTOM MANUFACTURING</span>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mt-5">
+          Bottles built to carry <span class="bg-gradient-to-r from-hydro to-leaf bg-clip-text text-transparent">Hydro Craft </span>
+        </h1>
+        <p class="text-soft text-lg mt-5 max-w-xl">
+          HydroCraft designs, manufactures and ships custom-branded water bottles for businesses, schools, events, gyms, hotels and corporate teams — engineered to spec, printed with precision, delivered on time.
+        </p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a href="#quote" data-nav="quote" class="btn-primary px-7 py-3.5">Request a Quote</a>
+          <a href="#products" data-nav="products" class="btn-outline px-7 py-3.5">Browse Products</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 mt-10 text-sm text-soft">
+          <div class="flex items-center gap-2"><svg class="w-5 h-5 text-leaf" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> MOQ from 50 units</div>
+          <div class="flex items-center gap-2"><svg class="w-5 h-5 text-leaf" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> 10–15 day turnaround</div>
+          <div class="flex items-center gap-2"><svg class="w-5 h-5 text-leaf" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg> Free design proof</div>
+        </div>
+      </div>
+
+      <!-- Signature: blueprint bottle diagram -->
+      <div class="relative flex justify-center reveal">
+        <svg viewBox="0 0 360 460" class="w-72 sm:w-96 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="bottleFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4DA9E8"/>
+              <stop offset="100%" stop-color="#0B3B5C"/>
+            </linearGradient>
+          </defs>
+          <!-- dimension lines -->
+          <line x1="60" y1="60" x2="60" y2="420" stroke="#1C7ED6" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>
+          <line x1="50" y1="60" x2="70" y2="60" stroke="#1C7ED6" stroke-width="1" opacity="0.5"/>
+          <line x1="50" y1="420" x2="70" y2="420" stroke="#1C7ED6" stroke-width="1" opacity="0.5"/>
+          <text x="34" y="244" font-family="IBM Plex Mono" font-size="11" fill="#1C7ED6" transform="rotate(-90 34 244)">750ml / H 260mm</text>
+
+          <!-- cap -->
+          <rect x="150" y="18" width="60" height="26" rx="6" fill="#0B3B5C"/>
+          <rect x="158" y="44" width="44" height="14" fill="#1C7ED6"/>
+          <!-- body -->
+          <path d="M150 58 L136 96 V380 a24 24 0 0 0 24 24 h40 a24 24 0 0 0 24-24 V96 L210 58 Z" fill="url(#bottleFill)" stroke="#0B3B5C" stroke-width="2"/>
+          <!-- label area -->
+          <rect x="140" y="180" width="80" height="90" rx="6" fill="white" opacity="0.92"/>
+          <text x="180" y="215" font-family="Fraunces" font-weight="700" font-size="16" fill="#0B3B5C" text-anchor="middle">YOUR</text>
+          <text x="180" y="238" font-family="Fraunces" font-weight="700" font-size="16" fill="#1C7ED6" text-anchor="middle">LOGO</text>
+          <text x="180" y="258" font-family="IBM Plex Mono" font-size="9" fill="#64748B" text-anchor="middle">HERE</text>
+          <!-- callouts -->
+          <circle cx="150" cy="30" r="3" fill="#1C7ED6"/>
+          <line x1="150" y1="30" x2="250" y2="20" stroke="#1C7ED6" stroke-width="1"/>
+          <text x="253" y="24" font-family="IBM Plex Mono" font-size="10" fill="#1C7ED6">Leak-proof cap</text>
+
+          <circle cx="136" cy="140" r="3" fill="#1C7ED6"/>
+          <line x1="136" y1="140" x2="30" y2="150" stroke="#1C7ED6" stroke-width="1"/>
+          <text x="0" y="146" font-family="IBM Plex Mono" font-size="10" fill="#1C7ED6">18/8 steel</text>
+
+          <circle cx="220" cy="330" r="3" fill="#1C7ED6"/>
+          <line x1="220" y1="330" x2="290" y2="350" stroke="#1C7ED6" stroke-width="1"/>
+          <text x="240" y="366" font-family="IBM Plex Mono" font-size="10" fill="#1C7ED6">Double-wall insulated</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 reveal">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="font-mono text-xs tracking-widest text-leaf">WHO WE ARE</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3">A full-service bottle manufacturer, not a middleman.</h2>
+      </div>
+      <p class="text-soft text-lg">
+        HydroCraft owns its production line — from raw material sourcing to printing, quality control and dispatch. That means tighter tolerances, faster proofs, and pricing without a broker's markup. For over a decade we've fitted stadiums, hotel chains, hospitals, universities and startups with bottles that hold their brand as well as they hold water.
+      </p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="bg-navy dark:bg-navy2 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal"><p class="font-display font-bold text-4xl sm:text-5xl"><span class="counter" data-target="12">0</span>+</p><p class="text-white/70 text-sm mt-2 font-mono">Years in production</p></div>
+      <div class="reveal"><p class="font-display font-bold text-4xl sm:text-5xl"><span class="counter" data-target="4200">0</span>+</p><p class="text-white/70 text-sm mt-2 font-mono">Brands supplied</p></div>
+      <div class="reveal"><p class="font-display font-bold text-4xl sm:text-5xl"><span class="counter" data-target="9">0</span>M+</p><p class="text-white/70 text-sm mt-2 font-mono">Bottles shipped</p></div>
+      <div class="reveal"><p class="font-display font-bold text-4xl sm:text-5xl"><span class="counter" data-target="98">0</span>%</p><p class="text-white/70 text-sm mt-2 font-mono">On-time delivery</p></div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-10 reveal">
+      <div>
+        <p class="font-mono text-xs tracking-widest text-hydro">CATALOG</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">Featured products</h2>
+      </div>
+      <a href="#products" data-nav="products" class="nav-link font-semibold text-hydro">View full catalog →</a>
+    </div>
+    <div id="featuredGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <div class="bg-alt py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12 reveal">
+        <p class="font-mono text-xs tracking-widest text-leaf">WHY HYDROCRAFT</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">Built for procurement teams who can't afford delays</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-surface rounded-2xl p-6 border border-line lift reveal">
+          <div class="w-12 h-12 rounded-xl bg-hydro/10 grid place-items-center mb-4"><svg class="w-6 h-6 text-hydro" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+          <h3 class="font-display font-semibold text-lg">In-house factory</h3>
+          <p class="text-soft text-sm mt-2">Full control over tooling, materials and QC — no subcontracted surprises.</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-6 border border-line lift reveal">
+          <div class="w-12 h-12 rounded-xl bg-leaf/10 grid place-items-center mb-4"><svg class="w-6 h-6 text-leaf" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <h3 class="font-display font-semibold text-lg">Flexible MOQs</h3>
+          <p class="text-soft text-sm mt-2">Order 50 for a pilot or 50,000 for a rollout — pricing scales fairly either way.</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-6 border border-line lift reveal">
+          <div class="w-12 h-12 rounded-xl bg-hydro/10 grid place-items-center mb-4"><svg class="w-6 h-6 text-hydro" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3 class="font-display font-semibold text-lg">10–15 day turnaround</h3>
+          <p class="text-soft text-sm mt-2">Standard production timelines with rush options for time-boxed events.</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-6 border border-line lift reveal">
+          <div class="w-12 h-12 rounded-xl bg-leaf/10 grid place-items-center mb-4"><svg class="w-6 h-6 text-leaf" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11Z"/></svg></div>
+          <h3 class="font-display font-semibold text-lg">Free design proof</h3>
+          <p class="text-soft text-sm mt-2">A photo-real mockup before a single unit goes into production.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUFACTURING PROCESS -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <div class="text-center mb-14 reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">HOW IT'S MADE</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">Manufacturing process</h2>
+      <p class="text-soft mt-3 max-w-2xl mx-auto">Every order runs through the same five checkpoints, in this order, so nothing reaches your dock without being verified.</p>
+    </div>
+    <div class="grid md:grid-cols-5 gap-6 relative">
+      <div class="hidden md:block absolute top-8 left-0 right-0 h-px dotted-line"></div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-hydro grid place-items-center font-display font-bold text-hydro relative z-10">01</div>
+        <h4 class="font-semibold mt-4">Material sourcing</h4>
+        <p class="text-soft text-sm mt-1">Food-grade steel, BPA-free plastic, borosilicate glass.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-hydro grid place-items-center font-display font-bold text-hydro relative z-10">02</div>
+        <h4 class="font-semibold mt-4">Forming & finishing</h4>
+        <p class="text-soft text-sm mt-1">Vacuum-insulated walls, seam welding, polish or matte coat.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-leaf grid place-items-center font-display font-bold text-leaf relative z-10">03</div>
+        <h4 class="font-semibold mt-4">Brand printing</h4>
+        <p class="text-soft text-sm mt-1">Laser engrave, screen print, pad print or full-wrap decal.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-hydro grid place-items-center font-display font-bold text-hydro relative z-10">04</div>
+        <h4 class="font-semibold mt-4">Quality control</h4>
+        <p class="text-soft text-sm mt-1">Leak testing, print-alignment checks, batch sampling.</p>
+      </div>
+      <div class="reveal text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-leaf grid place-items-center font-display font-bold text-leaf relative z-10">05</div>
+        <h4 class="font-semibold mt-4">Pack & dispatch</h4>
+        <p class="text-soft text-sm mt-1">Branded packaging, palletised freight or direct courier.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUSTAINABILITY -->
+  <div class="bg-gradient-to-br from-leaf/10 to-hydro/10 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="font-mono text-xs tracking-widest text-leaf">SUSTAINABILITY COMMITMENT</p>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl mt-3">Fewer single-use bottles, one reusable one at a time.</h2>
+        <p class="text-soft mt-4">Every reusable bottle we ship offsets hundreds of disposable plastic bottles over its lifetime. We back that with real manufacturing choices, not just messaging.</p>
+        <ul class="mt-6 space-y-3">
+          <li class="flex gap-3"><svg class="w-5 h-5 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="text-soft"><b class="text-text">Recycled-grade steel</b> used across our stainless steel range.</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="text-soft"><b class="text-text">Plastic-free packaging</b> available for all bulk orders.</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="text-soft"><b class="text-text">Water-based inks</b> for all printed branding.</span></li>
+          <li class="flex gap-3"><svg class="w-5 h-5 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span class="text-soft"><b class="text-text">Local freight consolidation</b> to cut shipping emissions.</span></li>
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 gap-4 reveal">
+        <div class="bg-surface rounded-2xl p-6 text-center border border-line"><p class="font-display font-bold text-3xl text-leaf">72%</p><p class="text-soft text-sm mt-1">recycled material avg.</p></div>
+        <div class="bg-surface rounded-2xl p-6 text-center border border-line"><p class="font-display font-bold text-3xl text-hydro">0</p><p class="text-soft text-sm mt-1">single-use plastic in packaging</p></div>
+        <div class="bg-surface rounded-2xl p-6 text-center border border-line"><p class="font-display font-bold text-3xl text-leaf">9M+</p><p class="text-soft text-sm mt-1">disposable bottles offset</p></div>
+        <div class="bg-surface rounded-2xl p-6 text-center border border-line"><p class="font-display font-bold text-3xl text-hydro">100%</p><p class="text-soft text-sm mt-1">water-based ink printing</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+    <div class="text-center mb-12 reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">CLIENT WORDS</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">Testimonials</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-surface rounded-2xl p-7 border border-line lift reveal">
+        <div class="flex gap-1 text-leaf mb-3">★★★</div>
+        <p class="text-soft">"HydroCraft turned our onboarding-kit bottle around in nine days flat, engraving included. Print quality held up after a year of gym use."</p>
+        <p class="font-semibold mt-4">— Priya Nair</p><p class="text-soft text-xs">Ops Lead, Flexi Fitness Chain</p>
+      </div>
+      <div class="bg-surface rounded-2xl p-7 border border-line lift reveal">
+        <div class="flex gap-1 text-leaf mb-3">★★★★★</div>
+        <p class="text-soft">"We needed 6,000 bottles for a multi-city marathon series. Every batch matched the proof exactly, and the freight consolidation saved us real money."</p>
+        <p class="font-semibold mt-4">— Marcus Webb</p><p class="text-soft text-xs">Events Director, Pace Series</p>
+      </div>
+      <div class="bg-surface rounded-2xl p-7 border border-line lift reveal">
+        <div class="flex gap-1 text-leaf mb-3">★★★★★</div>
+        <p class="text-soft">"Our school district switched from disposables to branded steel bottles across 14 campuses. HydroCraft handled the whole rollout without a hiccup."</p>
+        <p class="font-semibold mt-4">— Dana Alvarez</p><p class="text-soft text-xs">Procurement, Ridgeview School District</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUSTED CLIENTS MARQUEE -->
+  <div class="bg-alt py-14 overflow-hidden">
+    <p class="text-center font-mono text-xs tracking-widest text-soft mb-8">TRUSTED BY TEAMS AT</p>
+    <div class="marquee-track">
+      <div class="flex gap-16 items-center px-8">
+        <span class="font-display font-bold text-2xl text-soft/60">SUMMIT HOTELS</span>
+        <span class="font-display font-bold text-2xl text-soft/60">FLEXI FITNESS</span>
+        <span class="font-display font-bold text-2xl text-soft/60">PACE SERIES</span>
+        <span class="font-display font-bold text-2xl text-soft/60">RIDGEVIEW SCHOOLS</span>
+        <span class="font-display font-bold text-2xl text-soft/60">NORTHBRIDGE CORP</span>
+        <span class="font-display font-bold text-2xl text-soft/60">CIVIC ARENA</span>
+      </div>
+      <div class="flex gap-16 items-center px-8" aria-hidden="true">
+        <span class="font-display font-bold text-2xl text-soft/60">SUMMIT HOTELS</span>
+        <span class="font-display font-bold text-2xl text-soft/60">FLEXI FITNESS</span>
+        <span class="font-display font-bold text-2xl text-soft/60">PACE SERIES</span>
+        <span class="font-display font-bold text-2xl text-soft/60">RIDGEVIEW SCHOOLS</span>
+        <span class="font-display font-bold text-2xl text-soft/60">NORTHBRIDGE CORP</span>
+        <span class="font-display font-bold text-2xl text-soft/60">CIVIC ARENA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center reveal">
+    <h2 class="font-display font-bold text-3xl">Get sourcing tips & new product drops</h2>
+    <p class="text-soft mt-3">One email a month. No spam, unsubscribe anytime.</p>
+    <form id="newsletterForm" class="mt-6 flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
+      <input required type="email" placeholder="you@company.com" class="flex-1 rounded-full px-5 py-3 text-sm" />
+      <button class="btn-leaf px-6 py-3 text-sm">Subscribe</button>
+    </form>
+    <p id="newsletterMsg" class="text-leaf text-sm mt-3 hidden">Subscribed — welcome aboard!</p>
+  </div>
+
+</section>
+
+<!-- ============================================================ ABOUT ============================================================ -->
+<section id="about" class="page">
+  <div class="pt-32 pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">ABOUT US</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">A factory-first approach to branded drinkware</h1>
+      <p class="text-soft text-lg mt-5">Founded in 2013 by two industrial designers frustrated with slow, unreliable promotional-product brokers, HydroCraft now runs its own 40,000 sq. ft. production facility, printing and shipping bottles for clients across four continents.</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-3 gap-8">
+    <div class="bg-surface border border-line rounded-2xl p-8 lift reveal">
+      <h3 class="font-display font-bold text-xl">Our mission</h3>
+      <p class="text-soft mt-3">Make it easy for any organisation — from a five-person startup to a national hotel chain — to put their brand on a bottle people actually keep and reuse.</p>
+    </div>
+    <div class="bg-surface border border-line rounded-2xl p-8 lift reveal">
+      <h3 class="font-display font-bold text-xl">Our vision</h3>
+      <p class="text-soft mt-3">A future where reusable, branded drinkware is the default corporate gift and event giveaway — not single-use plastic.</p>
+    </div>
+    <div class="bg-surface border border-line rounded-2xl p-8 lift reveal">
+      <h3 class="font-display font-bold text-xl">Our values</h3>
+      <p class="text-soft mt-3">Precision manufacturing, transparent pricing, honest timelines, and materials we'd be comfortable drinking from ourselves.</p>
+    </div>
+  </div>
+
+  <div class="bg-alt py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-6 text-center">
+      <div class="reveal"><p class="font-display font-bold text-3xl text-hydro">2013</p><p class="text-soft text-sm mt-1">Founded</p></div>
+      <div class="reveal"><p class="font-display font-bold text-3xl text-leaf">40,000 sq ft</p><p class="text-soft text-sm mt-1">Manufacturing facility</p></div>
+      <div class="reveal"><p class="font-display font-bold text-3xl text-hydro">120+</p><p class="text-soft text-sm mt-1">Team members</p></div>
+      <div class="reveal"><p class="font-display font-bold text-3xl text-leaf">4</p><p class="text-soft text-sm mt-1">Continents served</p></div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-center mb-12 reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">LEADERSHIP</p>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl mt-2">The people behind the production line</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="text-center reveal">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-hydro to-navy"></div>
+        <h4 class="font-semibold mt-4">Yash Jagne</h4><p class="text-soft text-sm">Co-Founder & CEO</p>
+      </div>
+      <div class="text-center reveal">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-leaf to-hydro"></div>
+        <h4 class="font-semibold mt-4">Yash Shahare</h4><p class="text-soft text-sm">Co-Founder & Head of Manufacturing</p>
+      </div>
+      <div class="text-center reveal">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-navy to-leaf"></div>
+        <h4 class="font-semibold mt-4">Akash Tupe</h4><p class="text-soft text-sm">VP, Client Partnerships</p>
+      </div>
+      <div class="text-center reveal">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-hydro2 to-leaf2"></div>
+        <h4 class="font-semibold mt-4">Takshil Nagrare</h4><p class="text-soft text-sm">Head of Quality Control</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRODUCTS ============================================================ -->
+<section id="products" class="page">
+  <div class="pt-32 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">CATALOG</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Products</h1>
+      <p class="text-soft text-lg mt-4">Eight bottle categories, fully customisable. Filter by type or search by keyword.</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-8 sticky top-[86px] z-30">
+    <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3 shadow-glass">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-soft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="productSearch" type="text" placeholder="Search products (e.g. steel, sports, kids)…" class="w-full rounded-full pl-10 pr-4 py-2.5 text-sm" />
+      </div>
+      <select id="categoryFilter" class="rounded-full px-4 py-2.5 text-sm">
+        <option value="all">All categories</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+    <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <p id="noResults" class="hidden text-center text-soft py-16">No products match your search — try a different keyword or category.</p>
+  </div>
+</section>
+
+<!-- ============================================================ CUSTOM BRANDING ============================================================ -->
+<section id="branding" class="page">
+  <div class="pt-32 pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-leaf">CUSTOM BRANDING</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Your logo, printed to last</h1>
+      <p class="text-soft text-lg mt-4">From a single laser-etched mark to a full-wrap seasonal campaign — our branding studio handles the artwork, proofing and print in-house.</p>
+    </div>
+  </div>
+
+  <!-- Printing methods -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <h2 class="font-display font-bold text-2xl sm:text-3xl mb-8 reveal">Logo printing methods</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="bg-surface border border-line rounded-2xl p-6 lift reveal">
+        <svg class="w-10 h-10 text-hydro mb-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7Z"/><path d="M12 22V12M2 7l10 5 10-5"/></svg>
+        <h3 class="font-semibold">Laser engraving</h3>
+        <p class="text-soft text-sm mt-2">Permanent, single-tone mark etched into steel or copper. Best for premium, minimal branding.</p>
+      </div>
+      <div class="bg-surface border border-line rounded-2xl p-6 lift reveal">
+        <svg class="w-10 h-10 text-leaf mb-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <h3 class="font-semibold">Screen printing</h3>
+        <p class="text-soft text-sm mt-2">Bold, opaque colour on flat or curved surfaces — ideal for one to three-colour logos at volume.</p>
+      </div>
+      <div class="bg-surface border border-line rounded-2xl p-6 lift reveal">
+        <svg class="w-10 h-10 text-hydro mb-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        <h3 class="font-semibold">Pad printing</h3>
+        <p class="text-soft text-sm mt-2">Transfers fine detail onto curved or uneven bottle surfaces, including caps and lids.</p>
+      </div>
+      <div class="bg-surface border border-line rounded-2xl p-6 lift reveal">
+        <svg class="w-10 h-10 text-leaf mb-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>
+        <h3 class="font-semibold">Full-wrap decal</h3>
+        <p class="text-soft text-sm mt-2">Edge-to-edge, full-colour photographic wraps — great for gradients, patterns and photography.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Color customization -->
+  <div class="bg-alt py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <h2 class="font-display font-bold text-2xl sm:text-3xl">Colour customisation</h2>
+        <p class="text-soft mt-4">Match body colour, cap colour and print colour to your brand palette using Pantone-matched finishes — gloss, matte, or soft-touch.</p>
+        <div class="flex flex-wrap gap-3 mt-6">
+          <span class="w-10 h-10 rounded-full bg-hydro border-4 border-white shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-leaf border-4 border-white shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-navy border-4 border-white shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-black border-4 border-white shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-white border-4 border-line shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-rose-400 border-4 border-white shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-amber-400 border-4 border-white shadow"></span>
+          <span class="w-10 h-10 rounded-full bg-slate-400 border-4 border-white shadow"></span>
+        </div>
+      </div>
+      <div class="reveal grid grid-cols-3 gap-4">
+        <div class="aspect-square rounded-2xl bg-hydro grid place-items-center text-white font-mono text-xs">GLOSS</div>
+        <div class="aspect-square rounded-2xl bg-leaf grid place-items-center text-white font-mono text-xs">MATTE</div>
+        <div class="aspect-square rounded-2xl bg-navy grid place-items-center text-white font-mono text-xs">SOFT-TOUCH</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Packaging + design assistance -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid md:grid-cols-2 gap-8">
+    <div class="bg-surface border border-line rounded-2xl p-8 reveal">
+      <h3 class="font-display font-bold text-xl">Packaging options</h3>
+      <ul class="mt-4 space-y-2 text-soft">
+        <li>• Branded gift boxes (kraft, matte, foil-stamped)</li>
+        <li>• Recyclable sleeve packaging for bulk cartons</li>
+        <li>• Custom carton labelling with your artwork</li>
+        <li>• Individual polybag or plastic-free tissue wrap</li>
+      </ul>
+    </div>
+    <div class="bg-surface border border-line rounded-2xl p-8 reveal">
+      <h3 class="font-display font-bold text-xl">Design assistance</h3>
+      <p class="text-soft mt-4">No print-ready file? Our in-house design team will vectorise your logo, recommend a printing method for your artwork, and deliver a free photo-real mockup within 48 hours.</p>
+      <a href="#quote" data-nav="quote" class="btn-leaf inline-block mt-5 px-6 py-3 text-sm">Get a free mockup</a>
+    </div>
+  </div>
+
+  <!-- Branding process -->
+  <div class="bg-navy dark:bg-navy2 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-center mb-12 reveal">The branding process</h2>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="reveal text-center"><div class="font-display font-bold text-3xl text-hydro2">01</div><p class="mt-3 font-semibold">Share your logo</p><p class="text-white/60 text-sm mt-1">Upload artwork or describe your idea to our team.</p></div>
+        <div class="reveal text-center"><div class="font-display font-bold text-3xl text-leaf2">02</div><p class="mt-3 font-semibold">Get a free mockup</p><p class="text-white/60 text-sm mt-1">We render your design on the chosen bottle within 48 hrs.</p></div>
+        <div class="reveal text-center"><div class="font-display font-bold text-3xl text-hydro2">03</div><p class="mt-3 font-semibold">Approve the proof</p><p class="text-white/60 text-sm mt-1">Request tweaks or sign off for production.</p></div>
+        <div class="reveal text-center"><div class="font-display font-bold text-3xl text-leaf2">04</div><p class="mt-3 font-semibold">Production & delivery</p><p class="text-white/60 text-sm mt-1">Printed, packed and shipped to your dock.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ BULK ORDERS ============================================================ -->
+<section id="bulk" class="page">
+  <div class="pt-32 pb-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">BULK ORDERS</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Volume pricing for teams of any size</h1>
+      <p class="text-soft text-lg mt-4">Transparent tiered pricing, clear timelines, and a dedicated account manager for every order over 500 units.</p>
+    </div>
+  </div>
+
+  <!-- Pricing tiers -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+    <div class="grid md:grid-cols-4 gap-6">
+      <div class="bg-surface border border-line rounded-2xl p-7 lift reveal">
+        <p class="font-mono text-xs text-hydro">TIER 1</p>
+        <p class="font-display font-bold text-2xl mt-2">50–199 units</p>
+        <p class="text-soft text-sm mt-2">Starter pricing per unit</p>
+        <p class="font-display font-bold text-3xl mt-4">₹12.50<span class="text-sm text-soft font-normal">/unit</span></p>
+      </div>
+      <div class="bg-surface border-2 border-hydro rounded-2xl p-7 lift reveal relative">
+        <span class="absolute -top-3 right-6 bg-hydro text-white text-xs px-3 py-1 rounded-full font-mono">MOST POPULAR</span>
+        <p class="font-mono text-xs text-hydro">TIER 2</p>
+        <p class="font-display font-bold text-2xl mt-2">200–999 units</p>
+        <p class="text-soft text-sm mt-2">Standard bulk pricing</p>
+        <p class="font-display font-bold text-3xl mt-4">₹11.50<span class="text-sm text-soft font-normal">/unit</span></p>
+      </div>
+      <div class="bg-surface border border-line rounded-2xl p-7 lift reveal">
+        <p class="font-mono text-xs text-hydro">TIER 3</p>
+        <p class="font-display font-bold text-2xl mt-2">1,000–4,999</p>
+        <p class="text-soft text-sm mt-2">Volume discount pricing</p>
+        <p class="font-display font-bold text-3xl mt-4">₹10.50<span class="text-sm text-soft font-normal">/unit</span></p>
+      </div>
+      <div class="bg-surface border border-line rounded-2xl p-7 lift reveal">
+        <p class="font-mono text-xs text-leaf">TIER 4</p>
+        <p class="font-display font-bold text-2xl mt-2">5,000+ units</p>
+        <p class="text-soft text-sm mt-2">Custom enterprise quote</p>
+        <p class="font-display font-bold text-3xl mt-4">₹8k</p>
+      </div>
+    </div>
+    <p class="text-soft text-sm mt-4 text-center">Prices are indicative for a standard 750ml steel bottle with single-colour print; final quote depends on material, finish and customisation.</p>
+  </div>
+
+  <!-- MOQ / timeline / process -->
+  <div class="bg-alt py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-3 gap-8">
+      <div class="bg-surface rounded-2xl p-7 border border-line reveal">
+        <h3 class="font-display font-bold text-lg">Minimum order quantity</h3>
+        <p class="text-soft mt-2">50 units per SKU for standard catalog items; 100 units for fully custom moulds or shapes.</p>
+      </div>
+      <div class="bg-surface rounded-2xl p-7 border border-line reveal">
+        <h3 class="font-display font-bold text-lg">Delivery timelines</h3>
+        <p class="text-soft mt-2">10–15 business days standard; 5–7 days rush (surcharge applies); 3–4 weeks for fully custom tooling.</p>
+      </div>
+      <div class="bg-surface rounded-2xl p-7 border border-line reveal">
+        <h3 class="font-display font-bold text-lg">Payment terms</h3>
+        <p class="text-soft mt-2">50% deposit to begin production, balance due before dispatch. Net-30 available for approved accounts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order process -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+    <h2 class="font-display font-bold text-2xl sm:text-3xl text-center mb-12 reveal">Order process</h2>
+    <div class="grid md:grid-cols-5 gap-6 relative">
+      <div class="hidden md:block absolute top-8 left-0 right-0 h-px dotted-line"></div>
+      <div class="reveal text-center"><div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-hydro grid place-items-center font-display font-bold text-hydro relative z-10">1</div><p class="font-semibold mt-4">Submit inquiry</p></div>
+      <div class="reveal text-center"><div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-hydro grid place-items-center font-display font-bold text-hydro relative z-10">2</div><p class="font-semibold mt-4">Receive quote</p></div>
+      <div class="reveal text-center"><div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-leaf grid place-items-center font-display font-bold text-leaf relative z-10">3</div><p class="font-semibold mt-4">Approve design proof</p></div>
+      <div class="reveal text-center"><div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-hydro grid place-items-center font-display font-bold text-hydro relative z-10">4</div><p class="font-semibold mt-4">Production run</p></div>
+      <div class="reveal text-center"><div class="w-16 h-16 mx-auto rounded-full bg-surface border-2 border-leaf grid place-items-center font-display font-bold text-leaf relative z-10">5</div><p class="font-semibold mt-4">QC & delivery</p></div>
+    </div>
+  </div>
+
+  <!-- Bulk inquiry form -->
+  <div class="bg-navy dark:bg-navy2 text-white py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-center mb-8 reveal">Bulk order inquiry</h2>
+      <form id="bulkForm" class="glass rounded-2xl p-6 sm:p-8 grid sm:grid-cols-2 gap-4 text-ink">
+        <input required placeholder="Company name" class="rounded-xl px-4 py-3 text-sm sm:col-span-2" />
+        <input required type="email" placeholder="Work email" class="rounded-xl px-4 py-3 text-sm" />
+        <input required type="tel" placeholder="Phone number" class="rounded-xl px-4 py-3 text-sm" />
+        <select class="rounded-xl px-4 py-3 text-sm">
+          <option>Stainless Steel Bottles</option><option>Plastic Bottles</option><option>Copper Bottles</option><option>Glass Bottles</option><option>Sports Bottles</option><option>Insulated Bottles</option><option>Kids Bottles</option><option>Eco-Friendly Bottles</option>
+        </select>
+        <input required type="number" min="50" placeholder="Estimated quantity" class="rounded-xl px-4 py-3 text-sm" />
+        <textarea placeholder="Tell us about branding, timeline or budget" rows="4" class="rounded-xl px-4 py-3 text-sm sm:col-span-2"></textarea>
+        <button class="btn-primary py-3 sm:col-span-2">Submit inquiry</button>
+        <p id="bulkMsg" class="hidden sm:col-span-2 text-leaf text-sm text-center">Thanks — your inquiry has been received. Our team will reply within one business day.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ GALLERY ============================================================ -->
+<section id="gallery" class="page">
+  <div class="pt-32 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-leaf">GALLERY</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Corporate projects & custom designs</h1>
+      <p class="text-soft text-lg mt-4">A look at recent branding work across industries. Click any tile to view details.</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+    <div id="galleryGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 [column-fill:_balance]"></div>
+  </div>
+</section>
+
+<!-- ============================================================ BLOG ============================================================ -->
+<section id="blog" class="page">
+  <div class="pt-32 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">JOURNAL</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Ideas on sustainability & branding</h1>
+      <p class="text-soft text-lg mt-4">Notes from our design and manufacturing teams on reusable products and promotional strategy.</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-24">
+    <div id="blogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- ============================================================ FAQS ============================================================ -->
+<section id="faqs" class="page">
+  <div class="pt-32 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-leaf">FAQS</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Frequently asked questions</h1>
+    </div>
+  </div>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-24">
+    <div id="faqList" class="space-y-3"></div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT ============================================================ -->
+<section id="contact" class="page">
+  <div class="pt-32 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-hydro">CONTACT US</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Let's talk about your order</h1>
+      <p class="text-soft text-lg mt-4">Reach out by form, phone, email or WhatsApp — our team responds within one business day.</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-20 grid lg:grid-cols-2 gap-10">
+    <form id="contactForm" class="bg-surface border border-line rounded-2xl p-6 sm:p-8 grid sm:grid-cols-2 gap-4 reveal">
+      <input required placeholder="Full name" class="rounded-xl px-4 py-3 text-sm" />
+      <input required type="email" placeholder="Email address" class="rounded-xl px-4 py-3 text-sm" />
+      <input placeholder="Company" class="rounded-xl px-4 py-3 text-sm sm:col-span-2" />
+      <input placeholder="Subject" class="rounded-xl px-4 py-3 text-sm sm:col-span-2" />
+      <textarea required placeholder="Your message" rows="5" class="rounded-xl px-4 py-3 text-sm sm:col-span-2"></textarea>
+      <button class="btn-primary py-3 sm:col-span-2">Send message</button>
+      <p id="contactMsg" class="hidden sm:col-span-2 text-leaf text-sm text-center">Message sent — we'll be in touch shortly.</p>
+    </form>
+
+    <div class="space-y-6 reveal">
+      <div class="bg-surface border border-line rounded-2xl p-6 grid sm:grid-cols-2 gap-6">
+        <div>
+          <p class="font-mono text-xs text-hydro">ADDRESS</p>
+          <p class="font-semibold mt-1">HydroCraft Manufacturing Co.</p>
+          <p class="text-soft text-sm">Zero Mile, Nagpur-441108<br/>sector A45</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-hydro">CONTACT</p>
+          <p class="text-soft text-sm mt-1">+91 8263841753, +91 8767782064</p>
+          <p class="text-soft text-sm">orders@hydrocraft-bottles.com</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-leaf">BUSINESS HOURS</p>
+          <p class="text-soft text-sm mt-1">Mon–Fri: 8:30 AM – 6:00 PM</p>
+          <p class="text-soft text-sm">Sat: 10:00 AM – 2:00 PM</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-leaf">FOLLOW US</p>
+          <div class="flex gap-3 mt-2">
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-hydro/10 grid place-items-center hover:bg-hydro/20 transition"><svg class="w-4 h-4 text-hydro" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 .01 4.1.06 1.1.05 1.8.22 2.4.46.6.24 1.1.56 1.6 1.05.5.5.8 1 1.05 1.6.24.6.4 1.3.46 2.4.05 1.1.06 1.4.06 4.1s-.01 3-.06 4.1c-.05 1.1-.22 1.8-.46 2.4-.24.6-.56 1.1-1.05 1.6-.5.5-1 .8-1.6 1.05-.6.24-1.3.4-2.4.46-1.1.05-1.4.06-4.1.06s-3-.01-4.1-.06c-1.1-.05-1.8-.22-2.4-.46-.6-.24-1.1-.56-1.6-1.05-.5-.5-.8-1-1.05-1.6-.24-.6-.4-1.3-.46-2.4C2 15 2 14.7 2 12s.01-3 .06-4.1c.05-1.1.22-1.8.46-2.4.24-.6.56-1.1 1.05-1.6.5-.5 1-.8 1.6-1.05.6-.24 1.3-.4 2.4-.46C9 2 9.3 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.4 6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a>
+            <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-hydro/10 grid place-items-center hover:bg-hydro/20 transition"><svg class="w-4 h-4 text-hydro" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.7h-4V9Z"/></svg></a>
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-hydro/10 grid place-items-center hover:bg-hydro/20 transition"><svg class="w-4 h-4 text-hydro" fill="currentColor" viewBox="0 0 24 24"><path d="M14 9h3V5.6c-.5-.07-2-.2-3.5-.2-3.5 0-5.5 2.15-5.5 6.1V15H5v4h3v6h4v-6h3.1l.5-4H12v-3c0-1.15.35-2 2-2Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="rounded-2xl overflow-hidden border border-line h-64">
+        <iframe title="HydroCraft location map" class="w-full h-full" loading="lazy" src="https://www.google.com/maps?q=Nagpur+Zero+Mile&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ REQUEST A QUOTE ============================================================ -->
+<section id="quote" class="page">
+  <div class="pt-32 pb-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="font-mono text-xs tracking-widest text-leaf">REQUEST A QUOTE</p>
+      <h1 class="font-display font-bold text-4xl sm:text-5xl mt-3">Get pricing in one business day</h1>
+      <p class="text-soft text-lg mt-4">Tell us what you need — product type, quantity and branding — and a specialist will send a formal quote.</p>
+    </div>
+  </div>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-24">
+    <form id="quoteForm" class="bg-surface border border-line rounded-2xl p-6 sm:p-8 grid sm:grid-cols-2 gap-4 shadow-glass reveal">
+
+  <input id="fullName" required placeholder="Full name" class="rounded-xl px-4 py-3 text-sm" />
+
+  <input id="email" required type="email" placeholder="Work email" class="rounded-xl px-4 py-3 text-sm" />
+
+  <input id="company" placeholder="Company / Organisation" class="rounded-xl px-4 py-3 text-sm sm:col-span-2" />
+
+  <select id="product" class="rounded-xl px-4 py-3 text-sm">
+    <option>Stainless Steel Bottles</option>
+    <option>Plastic Bottles</option>
+    <option>Copper Bottles</option>
+    <option>Glass Bottles</option>
+    <option>Sports Bottles</option>
+    <option>Insulated Bottles</option>
+    <option>Kids Bottles</option>
+    <option>Eco-Friendly Bottles</option>
+  </select>
+
+  <input id="quantity" required type="number" min="1" placeholder="Quantity needed" class="rounded-xl px-4 py-3 text-sm" />
+
+  <select id="timeline" class="rounded-xl px-4 py-3 text-sm sm:col-span-2">
+    <option>Standard timeline (10–15 days)</option>
+    <option>Rush (5–7 days)</option>
+    <option>Fully custom tooling (3–4 weeks)</option>
+  </select>
+
+  <textarea id="branding" placeholder="Describe your branding needs — logo, colours, packaging" rows="4" class="rounded-xl px-4 py-3 text-sm sm:col-span-2"></textarea>
+
+  <button type="submit" class="btn-primary py-3 sm:col-span-2">
+    Submit Request
+  </button>
+
+  <p id="quoteMsg" class="hidden sm:col-span-2 text-leaf text-sm text-center">
+    Request received — check your inbox for a confirmation shortly.
+  </p>
+
+</form>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-navy dark:bg-navy2 text-white pt-16 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-10">
+    <div class="lg:col-span-2">
+      <div class="flex items-center gap-2">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none"><rect x="24" y="6" width="16" height="7" rx="2" fill="#4DA9E8"/><path d="M22 13 L18 21 V54 A6 6 0 0 0 24 60 H40 A6 6 0 0 0 46 54 V21 L42 13 Z" fill="url(#footgrad)"/><defs><linearGradient id="footgrad" x1="18" y1="13" x2="46" y2="60"><stop stop-color="#1C7ED6"/><stop offset="1" stop-color="#1C7ED6"/></linearGradient></defs></svg>
+        <span class="font-display font-bold text-lg">HydroCraft</span>
+      </div>
+      <p class="text-white/60 text-sm mt-4 max-w-sm">Custom-branded water bottles for businesses, schools, events, gyms, hotels and corporate teams — manufactured in-house.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-white/20 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 .01 4.1.06 1.1.05 1.8.22 2.4.46.6.24 1.1.56 1.6 1.05.5.5.8 1 1.05 1.6.24.6.4 1.3.46 2.4.05 1.1.06 1.4.06 4.1s-.01 3-.06 4.1c-.05 1.1-.22 1.8-.46 2.4-.24.6-.56 1.1-1.05 1.6-.5.5-1 .8-1.6 1.05-.6.24-1.3.4-2.4.46-1.1.05-1.4.06-4.1.06s-3-.01-4.1-.06c-1.1-.05-1.8-.22-2.4-.46-.6-.24-1.1-.56-1.6-1.05-.5-.5-.8-1-1.05-1.6-.24-.6-.4-1.3-.46-2.4C2 15 2 14.7 2 12s.01-3 .06-4.1c.05-1.1.22-1.8.46-2.4.24-.6.56-1.1 1.05-1.6.5-.5 1-.8 1.6-1.05.6-.24 1.3-.4 2.4-.46C9 2 9.3 2 12 2Zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.4 6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></a>
+        <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-white/20 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.6c0-1.35-.02-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.7h-4V9Z"/></svg></a>
+        <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 grid place-items-center hover:bg-white/20 transition"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M14 9h3V5.6c-.5-.07-2-.2-3.5-.2-3.5 0-5.5 2.15-5.5 6.1V15H5v4h3v6h4v-6h3.1l.5-4H12v-3c0-1.15.35-2 2-2Z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-4">Company</h4>
+      <ul class="space-y-2 text-sm text-white/60">
+        <li><a class="hover:text-white" data-nav="about" href="#about">About Us</a></li>
+        <li><a class="hover:text-white" data-nav="gallery" href="#gallery">Gallery</a></li>
+        <li><a class="hover:text-white" data-nav="blog" href="#blog">Blog</a></li>
+        <li><a class="hover:text-white" data-nav="contact" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-4">Solutions</h4>
+      <ul class="space-y-2 text-sm text-white/60">
+        <li><a class="hover:text-white" data-nav="products" href="#products">Products</a></li>
+        <li><a class="hover:text-white" data-nav="branding" href="#branding">Custom Branding</a></li>
+        <li><a class="hover:text-white" data-nav="bulk" href="#bulk">Bulk Orders</a></li>
+        <li><a class="hover:text-white" data-nav="quote" href="#quote">Request a Quote</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold mb-4">Support</h4>
+      <ul class="space-y-2 text-sm text-white/60">
+        <li><a class="hover:text-white" data-nav="faqs" href="#faqs">FAQs</a></li>
+        <li><a class="hover:text-white" href="#">Shipping Policy</a></li>
+        <li><a class="hover:text-white" href="#">Returns</a></li>
+        <li><a class="hover:text-white" href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/10 text-white/50 text-xs flex flex-col sm:flex-row justify-between gap-2">
+    <p>© 2026 HydroCraft Manufacturing Co. All rights reserved.</p>
+    <p>Designed & manufactured for brands that carry their name well.</p>
+  </div>
+</footer>
+
+<!-- FLOATING ACTIONS -->
+<a href="https://wa.me/18005550148" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-leaf grid place-items-center shadow-glow hover:scale-110 transition">
+  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.9 1.3-.5.1-1.1.1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.2.1.4 0 .6-.1.2-.1.3-.3.5-.1.2-.3.4-.4.5-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1.3.1 1.7.8 2 .9.3.2.5.2.6.4.1.2.1.7-.2 1.3Z"/></svg>
+</a>
+<button id="scrollTopBtn" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full btn-primary grid place-items-center opacity-0 pointer-events-none transition-opacity">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- GALLERY LIGHTBOX -->
+<div id="lightbox" class="fixed inset-0 z-[999] hidden bg-black/80 backdrop-blur-sm items-center justify-center p-6">
+  <div class="bg-surface rounded-2xl max-w-lg w-full p-6 relative">
+    <button id="lightboxClose" class="absolute top-4 right-4 w-8 h-8 rounded-full grid place-items-center border border-line" aria-label="Close">✕</button>
+    <div id="lightboxIcon" class="mx-auto"></div>
+    <h3 id="lightboxTitle" class="font-display font-bold text-xl mt-4"></h3>
+    <p id="lightboxDesc" class="text-soft text-sm mt-2"></p>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBOO-W1IRgbwHkyfGG4OB1vhjVVRP-NYaY",
+  authDomain: "hydrocraft1-3e94d.firebaseapp.com",
+  projectId: "hydrocraft1-3e94d",
+  storageBucket: "hydrocraft1-3e94d.firebasestorage.app",
+  messagingSenderId: "91277661545",
+  appId: "1:91277661545:web:484f2955e6be5bcbcc99f8",
+  measurementId: "G-94PCNXVTVH"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const db = getFirestore(app);
+
+// Quote Form
+const quoteForm = document.getElementById("quoteForm");
+const quoteMsg = document.getElementById("quoteMsg");
+
+quoteForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const submitBtn = quoteForm.querySelector("button");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+
+  try {
+
+    await addDoc(collection(db, "quoteRequests"), {
+      fullName: document.getElementById("fullName").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      company: document.getElementById("company").value.trim(),
+      product: document.getElementById("product").value,
+      quantity: Number(document.getElementById("quantity").value),
+      timeline: document.getElementById("timeline").value,
+      branding: document.getElementById("branding").value.trim(),
+      createdAt: serverTimestamp()
+    });
+
+    quoteForm.reset();
+
+    quoteMsg.classList.remove("hidden");
+
+    setTimeout(() => {
+      quoteMsg.classList.add("hidden");
+    }, 5000);
+
+  } catch (error) {
+    console.error(error);
+    alert("Failed to submit request. Please try again.");
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Submit Request";
+});
+</script>
+<script>
+/* ============ DATA ============ */
+const CATEGORIES = ["Plastic Bottles","Stainless Steel Bottles","Copper Bottles","Glass Bottles","Sports Bottles","Insulated Bottles","Kids Bottles","Eco-Friendly Bottles"];
+
+const PRODUCTS = [
+  {
+    name:"AquaFlex Sport 750",
+    cat:"Plastic Bottles",
+    img:"assets/products/plastic-bottle-1.jpg",
+    desc:"Lightweight BPA-free sport bottle with flip-top spout.",
+    capacity:"500 / 750 / 1000 ml",
+    colors:["#1C7ED6","#1C7ED6","#0F172A","#F5FAFC"],
+    customization:"Screen print, full-wrap decal",
+    grad:["#4DA9E8","#0B3B5C"]
+  },
+  {
+    name:"SteelCore Classic",
+    cat:"Stainless Steel Bottles",
+    img:"assets/products/steel-bottle-1.jpg",
+    desc:"Double-wall vacuum-insulated 18/8 steel, keeps cold 24h.",
+    capacity:"500 / 750 / 1000 ml",
+    colors:["#0B3B5C","#1C7ED6","#64748B","#0F172A"],
+    customization:"Laser engrave, screen print",
+    grad:["#64748B","#0F172A"]
+  },
+  {
+    name:"Copperline Heritage",
+    cat:"Copper Bottles",
+    img:"assets/products/copper-bottle-1.jpg",
+    desc:"Pure copper body, Ayurvedic-grade, hand-finished.",
+    capacity:"600 / 900 ml",
+    colors:["#B87333","#8C4A2F"],
+    customization:"Laser engrave, embossing",
+    grad:["#D98449","#7A3E1D"]
+  },
+  {
+    name:"ClearGlass Pure",
+    cat:"Glass Bottles",
+    img:"assets/products/glass-bottle-1.jpg",
+    desc:"Borosilicate glass with silicone protective sleeve.",
+    capacity:"500 / 700 ml",
+    colors:["#4DA9E8","#60A5FA","#0F172A"],
+    customization:"Pad print, sleeve colour swap",
+    grad:["#EAF3F8","#4DA9E8"]
+  },
+  {
+    name:"TrailBlaze Squeeze",
+    cat:"Sports Bottles",
+    img:"assets/products/sports-bottle-1.jpg",
+    desc:"Ergonomic squeeze bottle with push-pull cap.",
+    capacity:"600 / 800 ml",
+    colors:["#1C7ED6","#1C7ED6","#F97316"],
+    customization:"Screen print, full-wrap decal",
+    grad:["#60A5FA","#1C7ED6"]
+  },
+  {
+    name:"ThermoGuard Flask",
+    cat:"Insulated Bottles",
+    img:"assets/products/insulated-bottle-1.jpg",
+    desc:"Triple-layer insulation, hot 12h / cold 24h.",
+    capacity:"350 / 500 / 750 ml",
+    colors:["#0B3B5C","#0F172A","#64748B"],
+    customization:"Laser engrave, powder coat colour",
+    grad:["#0B3B5C","#071A28"]
+  },
+  {
+    name:"LittleSteps Sipper",
+    cat:"Kids Bottles",
+    img:"assets/products/kids-bottle-1.jpg",
+    desc:"Spill-proof, lightweight bottle.",
+    capacity:"300 / 400 ml",
+    colors:["#60A5FA","#4DA9E8","#F97316"],
+    customization:"Full-colour wrap",
+    grad:["#60A5FA","#4DA9E8"]
+  },
+  {
+    name:"EcoLoop Recycled",
+    cat:"Eco-Friendly Bottles",
+    img:"assets/products/eco-bottle-1.jpg",
+    desc:"Made from recycled ocean-bound plastic.",
+    capacity:"500 / 750 ml",
+    colors:["#1C7ED6","#64748B","#0F172A"],
+    customization:"Screen print",
+    grad:["#1C7ED6","#0B3B5C"]
+  }
+];
+
+const BLOG_POSTS = [
+  {tag:"Sustainability", title:"Why reusable bottles beat disposables at corporate events", excerpt:"A look at the real lifecycle math behind swapping single-use plastic for branded steel at large gatherings."},
+  {tag:"Branding Ideas", title:"5 logo placements that survive a year of daily use", excerpt:"Not every print method holds up in a gym bag. Here's what our QC team sees fail — and what lasts."},
+  {tag:"Reusable Bottles", title:"Choosing between steel, copper and glass for your brand", excerpt:"Material choice affects cost, weight, insulation and shelf appeal. A practical comparison for buyers."},
+  {tag:"Promotional Products", title:"Bottles vs. tote bags: which converts better as a giveaway?", excerpt:"We compared retention rates across two years of client campaigns. The results surprised our marketing team."},
+  {tag:"Sustainability", title:"What 'recycled-grade steel' actually means for your order", excerpt:"Breaking down the sourcing claims on our spec sheets so procurement teams can verify them.", },
+  {tag:"Branding Ideas", title:"Seasonal campaigns: refreshing your bottle design twice a year", excerpt:"A playbook for hotel and gym clients who rotate branding without re-tooling the whole mould."},
+];
+
+const FAQS = [
+  {q:"What is the minimum order quantity?", a:"50 units per SKU for our standard catalog. Fully custom shapes or moulds require a 100-unit minimum."},
+  {q:"How long does production take?", a:"Standard orders ship in 10–15 business days. Rush production (5–7 days) is available for a surcharge, and fully custom tooling takes 3–4 weeks."},
+  {q:"Can I get a physical sample before placing a bulk order?", a:"Yes — sample units are available at a small fee, credited back to your order if you proceed with production."},
+  {q:"What printing methods do you offer?", a:"Laser engraving, screen printing, pad printing and full-wrap decal printing, depending on the material and design."},
+  {q:"Do you ship internationally?", a:"Yes, we ship worldwide via palletised freight for bulk orders and courier for smaller runs."},
+  {q:"What file format do you need for my logo?", a:"Vector files (AI, EPS, SVG) print best. If you only have a raster logo, our design team can vectorise it for free."},
+  {q:"What are your payment terms?", a:"50% deposit to start production, balance due before dispatch. Net-30 terms are available for approved accounts."},
+  {q:"Do you offer eco-friendly packaging?", a:"Yes — plastic-free, recyclable packaging is available on all bulk orders at no extra cost."},
+];
+
+const GALLERY_ITEMS = [
+  {
+    title:"DAIMSR — Custom-labelled bottled water",
+    desc:"Branded bottled water...",
+    img:"DAIMSR.jpeg",
+    h:320
+  },
+  {
+    title:"Radisson Blu — Hotel room water bottles",
+    desc:"In-room hospitality bottles...",
+    img:"bottel1.jpeg",
+    h:340
+  },
+  {
+    title:"Radisson Blu — Bulk carton run",
+    desc:"Second batch...",
+    img:"bottel1.jpeg",
+    h:300
+  },
+  {
+    title:"Brand reference sheet",
+    desc:"Reference labels...",
+    img:"assets/gallery-brands.jpeg",
+    h:280
+  },
+  {
+    title:"Summit Hotels — In-room glass carafes",
+    desc:"1,200-unit rollout...",
+    img:"assets/gallery-summit.jpg",
+    h:260
+  },
+  {
+    title:"Flexi Fitness — Steel gym bottles",
+    desc:"Matte-black bottles...",
+    img:"assets/gallery-fitness.jpg",
+    h:320
+  },
+  {
+    title:"Pace Series Marathon",
+    desc:"Sports bottles...",
+    img:"assets/gallery-marathon.jpg",
+    h:220
+  },
+  {
+    title:"Ridgeview Schools",
+    desc:"Kids sippers...",
+    img:"assets/gallery-schools.jpg",
+    h:300
+  },
+  {
+    title:"Northbridge Corp",
+    desc:"Onboarding kit...",
+    img:"assets/gallery-corporate.jpg",
+    h:240
+  },
+  {
+    title:"Civic Arena",
+    desc:"Event giveaway...",
+    img:"assets/gallery-event.jpg",
+    h:280
+  },
+  {
+    title:"Copper Wellness Co.",
+    desc:"Copper bottles...",
+    img:"assets/gallery-copper.jpg",
+    h:260
+  },
+  {
+    title:"GreenPath Eco Retail",
+    desc:"Recycled bottles...",
+    img:"assets/gallery-eco.jpg",
+    h:230
+  }
+];
+/* ============ BOTTLE SVG GENERATOR ============ */
+function bottleSVG(gradFrom, gradTo, id){
+  return `<svg viewBox="0 0 160 220" class="w-full h-40">
+    <defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${gradFrom}"/><stop offset="100%" stop-color="${gradTo}"/>
+    </linearGradient></defs>
+    <rect x="66" y="8" width="28" height="12" rx="3" fill="${gradTo}"/>
+    <rect x="70" y="20" width="20" height="7" fill="${gradFrom}"/>
+    <path d="M66 27 L58 44 V186 a12 12 0 0 0 12 12 h20 a12 12 0 0 0 12-12 V44 L86 27 Z" fill="url(#g${id})" stroke="${gradTo}" stroke-width="1.5"/>
+    <rect x="60" y="90" width="40" height="46" rx="4" fill="white" opacity="0.9"/>
+    <text x="80" y="118" font-family="Fraunces" font-weight="700" font-size="9" fill="${gradTo}" text-anchor="middle">LOGO</text>
+  </svg>`;
+}
+
+/* ============ RENDER PRODUCTS ============ */
+function productCard(p, i){
+  return `<div class="product-card bg-surface border border-line rounded-2xl p-5 lift reveal" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}" data-desc="${p.desc.toLowerCase()}">
+    <div class="bg-alt rounded-xl flex items-center justify-center py-4">${bottleSVG(p.grad[0], p.grad[1], 'p'+i)}</div>
+    <span class="inline-block font-mono text-[10px] tracking-wide text-hydro bg-hydro/10 px-2 py-1 rounded-full mt-4">${p.cat.toUpperCase()}</span>
+    <h3 class="font-display font-bold text-lg mt-3">${p.name}</h3>
+    <p class="text-soft text-sm mt-1">${p.desc}</p>
+    <div class="mt-3 text-xs text-soft space-y-1 font-mono">
+      <p>SIZES: ${p.capacity}</p>
+      <p>CUSTOM: ${p.customization}</p>
+    </div>
+    <div class="flex items-center gap-2 mt-3">
+      ${p.colors.map(c=>`<span class="w-5 h-5 rounded-full border border-line" style="background:${c}"></span>`).join('')}
+    </div>
+    <a href="#quote" data-nav="quote" class="btn-primary block text-center mt-5 py-2.5 text-sm">Request Quote</a>
+  </div>`;
+}
+
+const featuredGrid = document.getElementById('featuredGrid');
+const productsGrid = document.getElementById('productsGrid');
+PRODUCTS.slice(0,4).forEach((p,i)=> featuredGrid.insertAdjacentHTML('beforeend', productCard(p,'f'+i)));
+PRODUCTS.forEach((p,i)=> productsGrid.insertAdjacentHTML('beforeend', productCard(p,i)));
+
+const categoryFilter = document.getElementById('categoryFilter');
+CATEGORIES.forEach(c=> categoryFilter.insertAdjacentHTML('beforeend', `<option value="${c}">${c}</option>`));
+
+function filterProducts(){
+  const q = document.getElementById('productSearch').value.toLowerCase();
+  const cat = categoryFilter.value;
+  let visible = 0;
+  document.querySelectorAll('#productsGrid .product-card').forEach(card=>{
+    const matchesCat = cat === 'all' || card.dataset.cat === cat;
+    const matchesQ = !q || card.dataset.name.includes(q) || card.dataset.desc.includes(q) || card.dataset.cat.toLowerCase().includes(q);
+    const show = matchesCat && matchesQ;
+    card.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+  document.getElementById('noResults').classList.toggle('hidden', visible !== 0);
+}
+document.getElementById('productSearch').addEventListener('input', filterProducts);
+categoryFilter.addEventListener('change', filterProducts);
+
+/* ============ RENDER GALLERY ============ */
+const galleryGrid = document.getElementById('galleryGrid');
+GALLERY_ITEMS.forEach((g,i)=>{
+  const media = g.img
+    ? `<img src="${g.img}" alt="${g.title}" loading="lazy" />`
+    : `<div class="w-full h-full" style="background:linear-gradient(135deg,${g.grad[0]},${g.grad[1]})"></div>`;
+  galleryGrid.insertAdjacentHTML('beforeend', `
+    <button class="gallery-item block w-full mb-5 break-inside-avoid rounded-2xl overflow-hidden border border-line lift text-left reveal" style="height:${g.h}px" data-i="${i}">
+      ${media}
+      <span class="gallery-caption block text-sm font-semibold">${g.title}</span>
+    </button>`);
+});
+document.querySelectorAll('.gallery-item').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const item = GALLERY_ITEMS[btn.dataset.i];
+    document.getElementById('lightboxTitle').textContent = item.title;
+    document.getElementById('lightboxDesc').textContent = item.desc;
+    document.getElementById('lightboxIcon').innerHTML = item.img
+      ? `<img src="${item.img}" alt="${item.title}" />`
+      : bottleSVG(item.grad[0], item.grad[1], 'lb');
+    document.getElementById('lightbox').classList.remove('hidden');
+    document.getElementById('lightbox').classList.add('flex');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', ()=>{
+  document.getElementById('lightbox').classList.add('hidden');
+  document.getElementById('lightbox').classList.remove('flex');
+});
+document.getElementById('lightbox').addEventListener('click', (e)=>{ if(e.target.id==='lightbox'){ e.currentTarget.classList.add('hidden'); e.currentTarget.classList.remove('flex'); }});
+
+/* ============ RENDER BLOG ============ */
+const blogGrid = document.getElementById('blogGrid');
+BLOG_POSTS.forEach((b,i)=>{
+  blogGrid.insertAdjacentHTML('beforeend', `
+    <article class="bg-surface border border-line rounded-2xl overflow-hidden lift reveal">
+      <div class="h-40" style="background:linear-gradient(135deg,${['#4DA9E8','#0B3B5C'][i%2]},${['#1C7ED6','#60A5FA'][i%2]})"></div>
+      <div class="p-5">
+        <span class="font-mono text-[10px] tracking-wide text-leaf bg-leaf/10 px-2 py-1 rounded-full">${b.tag.toUpperCase()}</span>
+        <h3 class="font-display font-bold text-lg mt-3">${b.title}</h3>
+        <p class="text-soft text-sm mt-2">${b.excerpt}</p>
+        <a href="#" class="inline-block mt-4 font-semibold text-hydro text-sm nav-link">Read article →</a>
+      </div>
+    </article>`);
+});
+
+/* ============ RENDER FAQ ACCORDION ============ */
+const faqList = document.getElementById('faqList');
+FAQS.forEach((f,i)=>{
+  faqList.insertAdjacentHTML('beforeend', `
+    <div class="bg-surface border border-line rounded-2xl overflow-hidden reveal">
+      <button class="faq-q w-full flex items-center justify-between text-left p-5 font-semibold" data-i="${i}">
+        <span>${f.q}</span>
+        <svg class="w-5 h-5 shrink-0 transition-transform faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="acc-content px-5">
+        <p class="text-soft text-sm pb-5">${f.a}</p>
+      </div>
+    </div>`);
+});
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const content = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+    document.querySelectorAll('.acc-content').forEach(c=> c.style.maxHeight = '0px');
+    document.querySelectorAll('.faq-icon').forEach(ic=> ic.style.transform = 'rotate(0deg)');
+    if(!isOpen){ content.style.maxHeight = content.scrollHeight + 'px'; icon.style.transform = 'rotate(180deg)'; }
+  });
+});
+
+/* ============ NAVIGATION (SPA-style, hash routing) ============ */
+const pages = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('[data-nav]');
+function showPage(id){
+  if(!document.getElementById(id)) id = 'home';
+  pages.forEach(p=> p.classList.toggle('active', p.id === id));
+  navLinks.forEach(l=> l.classList.toggle('active', l.dataset.nav === id));
+  window.scrollTo({top:0, behavior:'instant'});
+  document.getElementById('mobileMenu').classList.add('hidden');
+  requestAnimationFrame(runReveal);
+}
+navLinks.forEach(link=>{
+  link.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const id = link.dataset.nav;
+    history.pushState(null, '', '#'+id);
+    showPage(id);
+  });
+});
+window.addEventListener('popstate', ()=> showPage(location.hash.slice(1) || 'home'));
+showPage(location.hash.slice(1) || 'home');
+
+/* ============ MOBILE MENU ============ */
+document.getElementById('mobileMenuBtn').addEventListener('click', ()=>{
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+
+/* ============ DARK / LIGHT MODE (in-memory, no storage) ============ */
+const root = document.documentElement;
+document.getElementById('themeToggle').addEventListener('click', ()=>{
+  root.classList.toggle('dark');
+  document.getElementById('iconSun').classList.toggle('hidden');
+  document.getElementById('iconMoon').classList.toggle('hidden');
+});
+
+/* ============ SCROLL TO TOP ============ */
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+window.addEventListener('scroll', ()=>{
+  const show = window.scrollY > 500;
+  scrollTopBtn.style.opacity = show ? '1' : '0';
+  scrollTopBtn.style.pointerEvents = show ? 'auto' : 'none';
+});
+scrollTopBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ============ REVEAL ON SCROLL ============ */
+let revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('in'); revealObserver.unobserve(entry.target); } });
+}, {threshold:0.12});
+function runReveal(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=> revealObserver.observe(el));
+}
+runReveal();
+
+/* ============ ANIMATED COUNTERS ============ */
+let counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 60));
+      const timer = setInterval(()=>{
+        current += step;
+        if(current >= target){ current = target; clearInterval(timer); }
+        el.textContent = current.toLocaleString();
+      }, 25);
+      counterObserver.unobserve(el);
+    }
+  });
+}, {threshold:0.4});
+document.querySelectorAll('.counter').forEach(el=> counterObserver.observe(el));
+
+/* ============ FORMS (client-side, no backend) ============ */
+function handleForm(formId, msgId){
+  const form = document.getElementById(formId);
+  if(!form) return;
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    document.getElementById(msgId).classList.remove('hidden');
+    form.reset();
+  });
+}
+handleForm('contactForm','contactMsg');
+handleForm('quoteForm','quoteMsg');
+handleForm('bulkForm','bulkMsg');
+handleForm('newsletterForm','newsletterMsg');
+
+/* ============ NAVBAR SHADOW ON SCROLL ============ */
+window.addEventListener('scroll', ()=>{
+  document.getElementById('navbar').style.filter = window.scrollY > 20 ? 'drop-shadow(0 6px 18px rgba(11,59,92,0.12))' : 'none';
+});
+
+/* ============ LOADER ============ */
+window.addEventListener('load', ()=>{
+  setTimeout(()=> document.getElementById('loader').classList.add('hide'), 500);
+});
+</script>
+</body>
+</html>
