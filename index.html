@@ -997,60 +997,78 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
+// Firebase Configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBOO-W1IRgbwHkyfGG4OB1vhjVVRP-NYaY",
-  authDomain: "hydrocraft1-3e94d.firebaseapp.com",
-  projectId: "hydrocraft1-3e94d",
-  storageBucket: "hydrocraft1-3e94d.firebasestorage.app",
-  messagingSenderId: "91277661545",
-  appId: "1:91277661545:web:484f2955e6be5bcbcc99f8",
-  measurementId: "G-94PCNXVTVH"
+  apiKey: "AIzaSyDwbfTH_GJEgnhdgUVowdjKRhmCgWbYiX0",
+  authDomain: "hydrocraft001.firebaseapp.com",
+  projectId: "hydrocraft001",
+  storageBucket: "hydrocraft001.firebasestorage.app",
+  messagingSenderId: "48028090849",
+  appId: "1:48028090849:web:fc78b1d325aff34f8cd2a0",
+  measurementId: "G-RV2SQSSF85"
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+getAnalytics(app);
 const db = getFirestore(app);
 
-// Quote Form
-const quoteForm = document.getElementById("quoteForm");
-const quoteMsg = document.getElementById("quoteMsg");
+// Wait until page is loaded
+window.addEventListener("DOMContentLoaded", () => {
 
-quoteForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
+  const quoteForm = document.getElementById("quoteForm");
+  const quoteMsg = document.getElementById("quoteMsg");
 
-  const submitBtn = quoteForm.querySelector("button");
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting...";
-
-  try {
-
-    await addDoc(collection(db, "quoteRequests"), {
-      fullName: document.getElementById("fullName").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      company: document.getElementById("company").value.trim(),
-      product: document.getElementById("product").value,
-      quantity: Number(document.getElementById("quantity").value),
-      timeline: document.getElementById("timeline").value,
-      branding: document.getElementById("branding").value.trim(),
-      createdAt: serverTimestamp()
-    });
-
-    quoteForm.reset();
-
-    quoteMsg.classList.remove("hidden");
-
-    setTimeout(() => {
-      quoteMsg.classList.add("hidden");
-    }, 5000);
-
-  } catch (error) {
-    console.error(error);
-    alert("Failed to submit request. Please try again.");
+  if (!quoteForm) {
+    console.error("quoteForm not found!");
+    return;
   }
 
-  submitBtn.disabled = false;
-  submitBtn.textContent = "Submit Request";
+  quoteForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const submitBtn = quoteForm.querySelector("button");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    try {
+
+      const data = {
+        fullName: document.getElementById("fullName")?.value || "",
+        email: document.getElementById("email")?.value || "",
+        company: document.getElementById("company")?.value || "",
+        product: document.getElementById("product")?.value || "",
+        quantity: Number(document.getElementById("quantity")?.value || 0),
+        timeline: document.getElementById("timeline")?.value || "",
+        branding: document.getElementById("branding")?.value || "",
+        createdAt: serverTimestamp()
+      };
+
+      console.log("Saving:", data);
+
+      await addDoc(collection(db, "quoteRequests"), data);
+
+      quoteForm.reset();
+
+      if (quoteMsg) {
+        quoteMsg.classList.remove("hidden");
+
+        setTimeout(() => {
+          quoteMsg.classList.add("hidden");
+        }, 4000);
+      }
+
+      alert("✅ Quote Request Submitted Successfully!");
+
+    } catch (error) {
+      console.error("Firebase Error:", error);
+      alert(error.message);
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Request";
+  });
+
 });
 </script>
 <script>
@@ -1182,55 +1200,55 @@ const GALLERY_ITEMS = [
   {
     title:"Brand reference sheet",
     desc:"Reference labels...",
-    img:"assets/gallery-brands.jpeg",
+    img:"WhatsApp Image 2026-08-04 at 2.13.00 PM.jpeg",
     h:280
   },
   {
-    title:"Summit Hotels — In-room glass carafes",
+    title:"Sumit Hotels — In-room glass carafes",
     desc:"1,200-unit rollout...",
-    img:"assets/gallery-summit.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.07.03 PM.jpeg",
     h:260
   },
   {
     title:"Flexi Fitness — Steel gym bottles",
     desc:"Matte-black bottles...",
-    img:"assets/gallery-fitness.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.11.34 PM.jpeg",
     h:320
   },
   {
     title:"Pace Series Marathon",
     desc:"Sports bottles...",
-    img:"assets/gallery-marathon.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.12.33 PM.jpeg",
     h:220
   },
   {
     title:"Ridgeview Schools",
     desc:"Kids sippers...",
-    img:"assets/gallery-schools.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.12.02 PM.jpeg",
     h:300
   },
   {
     title:"Northbridge Corp",
     desc:"Onboarding kit...",
-    img:"assets/gallery-corporate.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.10.58 PM.jpeg",
     h:240
   },
   {
     title:"Civic Arena",
     desc:"Event giveaway...",
-    img:"assets/gallery-event.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.12.20 PM.jpeg",
     h:280
   },
   {
     title:"Copper Wellness Co.",
     desc:"Copper bottles...",
-    img:"assets/gallery-copper.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.11.14 PM.jpeg",
     h:260
   },
   {
     title:"GreenPath Eco Retail",
     desc:"Recycled bottles...",
-    img:"assets/gallery-eco.jpg",
+    img:"WhatsApp Image 2026-08-04 at 2.12.33 PM.jpeg",
     h:230
   }
 ];
